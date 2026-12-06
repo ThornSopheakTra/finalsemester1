@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Checkout — fill delivery details and pick a payment method.">
+    <title>Checkout – CRAVE &amp; CO.</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="icon" href="assets/images/placeholder.svg" type="image/svg+xml">
+</head>
+
+<body class="auth-page checkout-page">
+    <header class="site-header">
+        <div class="nav-inner">
+            <a class="logo" href="index.html">CRAVE &amp; CO.</a>
+            <nav class="site-nav is-open" aria-label="Checkout navigation">
+                <ul class="nav-list">
+                    <li><a class="nav-link" href="index.html">Home</a></li>
+                    <li><a class="nav-link" href="index.html#menu">Menu</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="auth-main checkout-main" id="main">
+        <h1 class="visually-hidden" id="checkout-title">Checkout</h1>
+
+        <form class="auth-form checkout-form" id="checkout-form" novalidate>
+            <div class="checkout-grid">
+
+                <!-- ===================== Left card: Delivery Details ===================== -->
+                <section class="auth-card checkout-card checkout-details-card"
+                         aria-labelledby="checkout-details-title">
+                    <h2 class="checkout-card-title" id="checkout-details-title">Delivery Details</h2>
+
+                    <div class="checkout-details-fields">
+                        <div class="form-field">
+                            <label for="checkout-name">Full Name</label>
+                            <input id="checkout-name" name="name" type="text"
+                                   placeholder="Enter your full name"
+                                   autocomplete="name" required
+                                   aria-describedby="checkout-name-error">
+                            <span class="field-error" id="checkout-name-error"></span>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="checkout-phone">Phone Number</label>
+                            <input id="checkout-phone" name="phone" type="tel"
+                                   placeholder="Enter your phone number"
+                                   autocomplete="tel" required
+                                   aria-describedby="checkout-phone-error">
+                            <span class="field-error" id="checkout-phone-error"></span>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="checkout-email">Email Address</label>
+                            <input id="checkout-email" name="email" type="email"
+                                   placeholder="Enter your email address"
+                                   autocomplete="email" required
+                                   aria-describedby="checkout-email-error">
+                            <span class="field-error" id="checkout-email-error"></span>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="checkout-location">Delivery Address</label>
+                            <input id="checkout-location" name="location" type="text"
+                                   placeholder="Enter your delivery address"
+                                   autocomplete="street-address" required
+                                   aria-describedby="checkout-location-error">
+                            <span class="field-error" id="checkout-location-error"></span>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="checkout-city">City / Area</label>
+                            <input id="checkout-city" name="city" type="text"
+                                   placeholder="Enter your city or area"
+                                   autocomplete="address-level2" required
+                                   aria-describedby="checkout-city-error">
+                            <span class="field-error" id="checkout-city-error"></span>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="checkout-instructions">Additional Delivery Instructions <span class="field-optional">(Optional)</span></label>
+                            <input id="checkout-instructions" name="instructions" type="text"
+                                   placeholder="e.g. ring the bell, leave at the door"
+                                   autocomplete="off">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===================== Right card: Your Order ===================== -->
+                <section class="auth-card checkout-card checkout-order-card"
+                         aria-labelledby="checkout-order-title">
+                    <h2 class="checkout-card-title" id="checkout-order-title">Your Order</h2>
+
+                    <div class="order-summary" aria-label="Order summary">
+                        <div class="order-summary-header">
+                            <span class="order-col-product">Product</span>
+                            <span class="order-col-total">Total</span>
+                        </div>
+
+                        <ul class="checkout-items order-items" id="checkout-items"></ul>
+
+                        <div class="order-totals">
+                            <div class="order-row order-subtotal">
+                                <span class="order-row-label">Subtotal</span>
+                                <span class="order-row-value" id="checkout-subtotal"></span>
+                            </div>
+                            <div class="order-row order-delivery-fee">
+                                <span class="order-row-label">Delivery Fee</span>
+                                <span class="order-row-value" id="checkout-delivery-fee"></span>
+                            </div>
+                            <div class="order-row order-total order-total-row">
+                                <span class="order-row-label order-total-label">Final Total</span>
+                                <span class="order-row-value order-total-value checkout-total" id="checkout-total"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment method (frontend-only demonstration; no real payment processing) -->
+                    <fieldset class="form-field checkout-payment">
+                        <legend class="checkout-payment-legend">Payment Method</legend>
+
+                        <label class="payment-option">
+                            <input type="radio" name="payment-method" value="COD" id="payment-cash" checked>
+                            <span class="payment-option-text">
+                                <span class="payment-option-title">Cash on Delivery</span>
+                                <span class="payment-option-description">Pay when your order arrives.</span>
+                            </span>
+                        </label>
+
+                        <label class="payment-option">
+                            <input type="radio" name="payment-method" value="ONLINE" id="payment-online">
+                            <span class="payment-option-text">
+                                <span class="payment-option-title">Online Payment</span>
+                                <span class="payment-option-description">Pay now by scanning a QR code.</span>
+                            </span>
+                        </label>
+                    </fieldset>
+
+                    <p class="form-message" id="checkout-message" role="status" aria-live="polite"></p>
+
+                    <button class="btn btn-primary btn-block checkout-submit" type="submit" id="checkout-submit">Place Order</button>
+                </section>
+
+            </div>
+        </form>
+
+        <p class="auth-switch"><a href="index.html">Continue browsing the menu</a></p>
+    </main>
+
+    <!-- Online Payment QR modal (frontend-only demonstration) -->
+    <div class="checkout-modal" id="payment-modal" role="dialog" aria-modal="true"
+         aria-labelledby="payment-modal-title" hidden>
+        <div class="checkout-modal-backdrop" id="payment-modal-backdrop"></div>
+        <div class="checkout-modal-dialog">
+            <button class="checkout-modal-close" id="payment-modal-close" type="button" aria-label="Close payment dialog">&times;</button>
+            <h3 class="checkout-modal-title" id="payment-modal-title">Scan to Pay</h3>
+            <p class="checkout-modal-text">Scan this QR code with your payment app to complete online payment.</p>
+            <div class="checkout-qr-wrap">
+                <img class="checkout-qr" id="payment-qr"
+                     src="assets/qr.jpg"
+                     alt="QR code for CRAVE &amp; CO. online payment"
+                     width="240" height="240">
+            </div>
+
+            <!-- Import your own real QR image (frontend-only; local preview, no upload). -->
+            <div class="checkout-qr-import" id="payment-qr-import">
+                <label class="checkout-qr-import-label" for="payment-qr-upload">Use your own QR image</label>
+                <input type="file" id="payment-qr-upload" name="payment-qr-upload"
+                       accept="image/png,image/jpeg,image/webp,image/svg+xml,image/gif">
+                <button type="button" class="checkout-qr-reset" id="payment-qr-reset">Reset to default QR</button>
+            </div>
+
+            <p class="checkout-modal-note">Demo only - no real payment is processed in this frontend demonstration.</p>
+            <button class="btn btn-primary btn-block checkout-modal-done" id="payment-modal-done" type="button">Done</button>
+        </div>
+    </div>
+
+    <script type="module" src="js/checkout.js"></script>
+</body>
+</html>

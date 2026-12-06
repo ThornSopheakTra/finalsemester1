@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CRAVE & CO. serves fresh hot food made to order. Browse the menu, view deals and order online.">
+    <title>CRAVE &amp; CO. – Fresh Hot Food Made To Order</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="icon" href="assets/images/placeholder.svg" type="image/svg+xml">
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- Navigation: loaded from partials/navbar.html -->
+    <div id="navbar-root"></div>
+
+    <main id="main">
+        <!-- Page content: loaded from partials/body.html -->
+        <div id="body-root"></div>
+    </main>
+
+    <!-- Footer: loaded from partials/footer.html -->
+    <div id="footer-root"></div>
+
+    <!-- Shopping cart drawer -->
+    <div class="cart-overlay" id="cart-overlay" hidden></div>
+    <aside class="cart-drawer" id="cart-drawer" aria-labelledby="cart-title" hidden>
+        <div class="cart-header">
+            <h2 class="cart-title" id="cart-title">Your Cart</h2>
+            <button class="icon-button" id="cart-close" type="button" aria-label="Close shopping cart">✕</button>
+        </div>
+
+        <div class="cart-items" id="cart-items">
+            <!-- Cart line items rendered by js/cart.js -->
+        </div>
+
+        <div class="cart-empty" id="cart-empty">
+            <p>Your cart is empty.</p>
+            <a class="btn btn-primary" href="#menu" id="cart-empty-browse">Browse menu</a>
+        </div>
+
+        <div class="cart-footer" id="cart-footer">
+            <div class="cart-subtotal">
+                <span>Total</span>
+                <strong id="cart-subtotal">US. 0</strong>
+            </div>
+            <!-- Order Now -> separate checkout page (fill delivery location + pick payment) -->
+            <button class="btn btn-primary btn-block" id="cart-checkout" type="button">Order Now</button>
+        </div>
+    </aside>
+
+    <!-- Live region for cart announcements -->
+    <p class="visually-hidden" id="cart-status" role="status" aria-live="polite"></p>
+
+    <noscript>
+        <p class="container noscript-message">JavaScript is required to load the page sections and menu.</p>
+    </noscript>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

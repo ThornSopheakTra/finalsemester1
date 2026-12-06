@@ -1,0 +1,56 @@
+<!-- Navigation partial for CRAVE & CO. Loaded into index.html. -->
+<header class="site-header" id="site-header">
+    <div class="nav-inner">
+        <a class="logo" href="#home" aria-label="CRAVE &amp; CO. home">
+            CRAVE &amp; CO.
+        </a>
+
+        <button class="nav-toggle" id="nav-toggle" type="button"
+                aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-nav">
+            <span class="nav-toggle-bar" aria-hidden="true"></span>
+            <span class="nav-toggle-bar" aria-hidden="true"></span>
+            <span class="nav-toggle-bar" aria-hidden="true"></span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+            <ul class="nav-list">
+                <li><a class="nav-link" href="#home">Home</a></li>
+                <li><a class="nav-link" href="#menu">Menu</a></li>
+                <li><a class="nav-link" href="#about">About</a></li>
+                <li><a class="nav-link" href="#deals">Deals</a></li>
+                <li><a class="nav-link" href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="nav-actions">
+            <a class="icon-button" id="account-link" href="login.html" aria-label="Login or register account">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </a>
+
+            <button class="icon-button cart-button" id="cart-open" type="button" aria-label="Open shopping cart">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+                    <circle cx="9" cy="20" r="1.6" fill="currentColor"/>
+                    <circle cx="18" cy="20" r="1.6" fill="currentColor"/>
+                    <path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="cart-count" id="cart-count">0</span>
+            </button>
+
+            <a class="btn btn-primary order-now" href="#menu">Order Now</a>
+        </div>
+    </div>
+
+    <!-- Search panel -->
+    <div class="search-panel" id="search-panel" hidden>
+        <form class="search-form" id="search-form" role="search">
+            <label class="visually-hidden" for="search-input">Search products by name</label>
+            <input class="search-input" id="search-input" type="search"
+                   placeholder="Search products by name" autocomplete="off">
+            <button class="btn btn-primary" type="submit">Search</button>
+        </form>
+        <p class="search-hint" id="search-status" role="status" aria-live="polite"></p>
+    </div>
+</header>
